@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이천 바른몸한의원</title>
+<meta name="description" content="이천 바른몸한의원입니다. 평일 저녁 8시까지, 토요일·공휴일에도 진료합니다. 진료 안내, 진료 시간, 주차, 예약 방법을 확인하세요.">
+<meta property="og:title" content="이천 바른몸한의원">
+<meta property="og:description" content="평일 저녁 8시까지, 토요일·공휴일에도 진료합니다.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root{
+    --text:#101828; --sub:#475467; --mute:#98a2b3; --line:#eaecf0; --bg-soft:#f6f3ef;
+    --brown:#674228; --brown-l:#a97b52; --brown-d:#372416; --tan:#d9b48a;
+    --pad:120px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth; scroll-padding-top:120px}
+  body{margin:0; font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif; font-size:16px; line-height:1.6; color:var(--text); background:#fff; word-break:keep-all; -webkit-font-smoothing:antialiased}
+  a{color:inherit; text-decoration:none}
+  h1,h2,h3,p,ul,dl,dd{margin:0; padding:0}
+  ul{list-style:none}
+  button{font:inherit; cursor:pointer}
+  .px{padding-left:var(--pad); padding-right:var(--pad)}
+
+  /* ── 상단 ── */
+  header{position:fixed; top:0; left:0; right:0; z-index:40; color:#fff; transition:background .25s, color .25s, box-shadow .25s}
+  header.solid{background:#fff; color:var(--text); box-shadow:0 1px 0 var(--line)}
+  .h-top{display:flex; align-items:center; justify-content:space-between; height:84px}
+  .logo{display:flex; align-items:center; gap:10px; font-size:26px; font-weight:800; letter-spacing:-.03em; color:var(--tan)}
+  header.solid .logo{color:var(--brown-l)}
+  .logo i{width:42px; height:42px; border-radius:50%; background:var(--brown-l); color:#fff; display:grid; place-items:center; font-style:normal; font-size:13px; font-weight:700; line-height:1.05; text-align:center; letter-spacing:0}
+  .logo small{display:block; font-size:10px; font-weight:500; letter-spacing:.02em; opacity:.85; margin-top:-4px}
+  .h-btns{display:flex; gap:8px}
+  .pill{display:inline-flex; align-items:center; gap:6px; height:38px; padding:0 14px; border-radius:8px; background:#fff; border:1px solid #d0d5dd; color:#344054; font-size:14px; font-weight:700; white-space:nowrap}
+  .pill svg{width:18px; height:18px}
+  nav{display:flex; gap:40px; height:52px; align-items:center; font-size:16px; font-weight:600; overflow-x:auto; white-space:nowrap; scrollbar-width:none}
+  nav::-webkit-scrollbar{display:none}
+  nav a{opacity:.82}
+  nav a:first-child, nav a:hover{opacity:1}
+  header.solid nav a{color:var(--sub); opacity:1}
+  header.solid nav a:first-child{color:var(--text); font-weight:700}
+
+  /* ── 첫 화면 ── */
+  .hero{position:relative; height:100vh; min-height:560px; max-height:900px; background:#3b3632 center/cover no-repeat; overflow:hidden}
+  .hero video,.hero img.bg{position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
+  .hero::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(0,0,0,.45) 0%,rgba(0,0,0,.12) 38%,rgba(0,0,0,.42) 100%)}
+  .hero-ph{position:absolute; inset:0; display:grid; place-items:center; background:linear-gradient(135deg,#8c8378 0%,#6b635a 45%,#4a443e 100%); color:rgba(255,255,255,.75); text-align:center; font-size:15px; line-height:1.8}
+  .hero-ph b{display:block; font-size:18px; color:#fff}
+  .hero-copy{position:absolute; z-index:2; left:var(--pad); right:var(--pad); bottom:190px; color:#fff}
+  .hero-copy h1{font-size:44px; font-weight:700; line-height:1.3; letter-spacing:-.03em; text-shadow:0 2px 18px rgba(0,0,0,.35)}
+  .hero-copy p{margin-top:12px; font-size:18px; opacity:.92}
+  .quick{position:absolute; z-index:3; left:50%; bottom:40px; transform:translateX(-50%); width:min(700px,calc(100% - 40px)); background:rgba(255,255,255,.78); backdrop-filter:blur(10px); border-radius:16px; padding:16px; display:grid; grid-template-columns:1fr 1fr auto; gap:10px}
+  .quick a{height:46px; border-radius:8px; display:flex; align-items:center; justify-content:center; gap:8px; font-weight:700; font-size:16px; background:#fff; border:1px solid #d0d5dd; color:#344054}
+  .quick a.main{background:var(--brown); border-color:var(--brown); color:#fff; padding:0 22px}
+  .quick svg{width:20px; height:20px}
+
+  /* ── 오른쪽 바로가기 ── */
+  .side{position:fixed; right:0; top:50%; transform:translateY(-50%); z-index:45; width:72px; background:var(--brown-l); border-radius:10px 0 0 10px; overflow:hidden}
+  .side a{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:7px; height:76px; color:#fff; font-size:11.5px; font-weight:700; border-bottom:1px solid rgba(255,255,255,.18)}
+  .side a:last-child{border-bottom:0}
+  .side a:hover{background:var(--brown)}
+  .side svg{width:24px; height:24px}
+
+  /* ── 구역 공통 ── */
+  section{padding-top:96px}
+  .s-head{display:flex; justify-content:space-between; align-items:center; margin-bottom:20px}
+  .s-head h2{font-size:20px; font-weight:700; letter-spacing:-.01em}
+  .s-head a{font-size:14px; font-weight:600; color:var(--sub)}
+
+  /* ── 가로 넘김 카드 ── */
+  .rail-wrap{position:relative}
+  .rail{display:flex; gap:16px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; padding:0 var(--pad); scroll-padding:0 var(--pad)}
+  .rail::-webkit-scrollbar{display:none}
+  .rail > *{scroll-snap-align:start; flex:0 0 min(640px,78%)}
+  .arrow{position:absolute; top:150px; z-index:2; width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:#fff; color:var(--sub); font-size:18px; display:grid; place-items:center}
+  .arrow.prev{left:calc(var(--pad) - 60px)} .arrow.next{right:calc(var(--pad) - 20px)}
+  .cover{aspect-ratio:1.92/1; border-radius:4px; overflow:hidden; background:var(--bg-soft); border-top:8px solid var(--brown-l); padding:38px 44px; display:flex; flex-direction:column; justify-content:center}
+  .cover.alt{border-top-color:var(--brown); background:#f3efe9}
+  .tag{align-self:flex-start; background:var(--brown); color:#fff; font-size:14px; font-weight:700; border-radius:999px; padding:4px 14px}
+  .cover em{font-style:normal; font-size:13px; color:var(--sub); margin-top:16px}
+  .cover strong{font-size:clamp(24px,3vw,36px); font-weight:800; line-height:1.3; letter-spacing:-.03em; color:var(--brown-d); margin-top:6px}
+  .cover strong::after{content:""; display:block; width:64px; height:3px; background:var(--brown-l); margin-top:16px}
+  .cover span{font-size:14px; color:var(--sub); margin-top:14px}
+  .card h3{font-size:24px; font-weight:700; letter-spacing:-.02em; line-height:1.35; margin-top:20px}
+  .card p{font-size:13px; color:var(--mute); margin-top:14px}
+
+  /* ── 의료진 ── */
+  .doc{display:grid; grid-template-columns:310px 1fr; background:#fff; border:1px solid var(--line); min-height:400px}
+  .doc .ph{background:var(--bg-soft); display:grid; place-items:center; color:var(--brown-l); font-size:14px; text-align:center; line-height:1.7; border:1px dashed var(--brown-l); margin:-1px}
+  .doc .tx{padding:40px 36px}
+  .doc h3{font-size:24px; font-weight:700}
+  .doc .role{font-size:14px; font-weight:600; margin-top:10px}
+  .doc .say{margin-top:20px; color:var(--sub); max-width:420px}
+  .doc h4{margin:28px 0 6px; font-size:16px; font-weight:500; color:var(--sub)}
+  .doc li{color:var(--sub); line-height:1.9}
+  .doc li.todo{color:var(--brown-l)}
+
+  /* ── 저녁 진료 띠 ── */
+  .night{position:relative; height:300px; border-radius:4px; overflow:hidden; background:linear-gradient(180deg,#0d1433 0%,#1c2a5c 55%,#2b3f7d 100%); display:grid; place-items:center; text-align:center; color:#fff}
+  .night::before{content:""; position:absolute; right:9%; top:34px; width:74px; height:74px; border-radius:50%; box-shadow:-18px 10px 0 0 #f6e7a8; transform:rotate(-20deg)}
+  .night::after{content:""; position:absolute; left:0; right:0; bottom:0; height:90px; background:
+     linear-gradient(#0a1030,#0a1030) 4% 100%/7% 60px no-repeat, linear-gradient(#0a1030,#0a1030) 13% 100%/5% 84px no-repeat,
+     linear-gradient(#0a1030,#0a1030) 21% 100%/8% 48px no-repeat, linear-gradient(#0a1030,#0a1030) 34% 100%/6% 72px no-repeat,
+     linear-gradient(#0a1030,#0a1030) 66% 100%/7% 66px no-repeat, linear-gradient(#0a1030,#0a1030) 78% 100%/5% 88px no-repeat,
+     linear-gradient(#0a1030,#0a1030) 87% 100%/8% 54px no-repeat, linear-gradient(#0a1030,#0a1030) 97% 100%/6% 76px no-repeat}
+  .night div{position:relative; z-index:1; padding:0 20px}
+  .night b{display:block; font-size:clamp(20px,2.6vw,28px); font-weight:700; letter-spacing:-.02em}
+  .night span{display:block; margin-top:12px; font-size:17px; opacity:.88}
+
+  /* ── 처음 오시는 분 ── */
+  .steps{display:grid; grid-template-columns:repeat(4,1fr); border-top:1px solid var(--text)}
+  .steps li{padding:26px 24px 30px 0; border-bottom:1px solid var(--line)}
+  .steps b{display:block; font-size:13px; color:var(--brown-l); font-weight:700; letter-spacing:.06em}
+  .steps strong{display:block; font-size:20px; font-weight:700; margin:8px 0 8px}
+  .steps span{color:var(--sub); font-size:15.5px}
+  .small{margin-top:14px; font-size:13px; color:var(--mute)}
+
+  /* ── 병원 정보 ── */
+  .map{width:100%; height:520px; border:0; display:block; background:var(--bg-soft)}
+  .rows{padding:0 12px}
+  .row{display:grid; grid-template-columns:110px 1fr; gap:8px; padding:26px 0; border-bottom:1px solid var(--line); font-size:16px}
+  .row dt{font-size:14px; color:var(--sub); padding-top:2px}
+  .row dd{font-weight:600}
+  .row dd small{display:block; font-weight:400; font-size:14px; color:var(--sub); margin-top:4px}
+  .week{display:grid; grid-template-columns:84px 1fr; row-gap:12px}
+  .week b{font-weight:700}
+  .week span{font-weight:600}
+  .week span small{font-size:13px}
+  .week .off{color:#b42318}
+  .tri{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; padding:28px 12px 0}
+  .tri a{height:58px; border:1px solid #d0d5dd; border-radius:8px; display:flex; align-items:center; justify-content:center; gap:10px; font-weight:700}
+  .tri svg{width:24px; height:24px}
+
+  .todo-box{border:1px dashed var(--brown-l); background:#fbf6ef; color:var(--brown); border-radius:8px; padding:16px 20px; font-size:15px}
+
+  /* ── 하단 ── */
+  footer{margin-top:110px; background:var(--brown-d); color:#fff; padding-top:72px; padding-bottom:40px}
+  footer .logo{color:var(--tan)}
+  .f-rows{margin-top:36px; display:grid; grid-template-columns:120px 1fr; row-gap:8px; font-size:14px}
+  .f-rows dt{color:var(--tan)}
+  .f-rows dd{font-weight:600; line-height:1.7}
+  .f-bot{margin-top:44px; padding-top:20px; border-top:1px solid rgba(255,255,255,.14); display:flex; flex-wrap:wrap; gap:6px 22px; font-size:13px; color:var(--tan)}
+  .f-bot a{color:#fff; font-weight:600}
+
+  /* ── 휴대폰 하단 버튼 ── */
+  .dock{display:none}
+
+  @media (max-width:1100px){ :root{--pad:32px} .arrow{display:none} }
+  @media (max-width:720px){
+    :root{--pad:20px}
+    html{scroll-padding-top:104px}
+    .h-top{height:60px} .logo{font-size:21px} .logo i{width:34px; height:34px; font-size:11px}
+    .h-btns .pill:not(.keep){display:none} .logo small{display:none}
+    nav{gap:26px; height:44px; font-size:15px}
+    .hero{height:86vh}
+    .hero-copy{bottom:150px} .hero-copy h1{font-size:28px} .hero-copy p{font-size:16px}
+    .quick{grid-template-columns:1fr 1fr; bottom:24px; padding:12px} .quick a.main{grid-column:1/-1}
+    .side{display:none}
+    section{padding-top:68px}
+    .rail > *{flex-basis:86%}
+    .cover{padding:22px 24px} .card h3{font-size:19px; margin-top:14px}
+    .doc{grid-template-columns:1fr} .doc .ph{height:300px} .doc .tx{padding:28px 22px}
+    .night{height:230px}
+    .steps{grid-template-columns:1fr 1fr}
+    .map{height:340px}
+    .row{grid-template-columns:84px 1fr} .rows,.tri{padding-left:0; padding-right:0}
+    .tri{grid-template-columns:1fr}
+    footer{padding-bottom:110px} .f-rows{grid-template-columns:96px 1fr}
+    .dock{display:grid; grid-template-columns:repeat(3,1fr); position:fixed; left:0; right:0; bottom:0; z-index:50; background:var(--brown-l); padding-bottom:env(safe-area-inset-bottom)}
+    .dock a{height:56px; display:flex; align-items:center; justify-content:center; gap:7px; color:#fff; font-weight:700; font-size:15px; border-right:1px solid rgba(255,255,255,.2)}
+    .dock a:last-child{border-right:0} .dock svg{width:20px; height:20px}
+  }
+</style>
+</head>
+<body>
+
+<!-- 아이콘 모음 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-cal" viewBox="0 0 24 24"><path fill="currentColor" d="M7 2h2v2h6V2h2v2h3a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3V2Zm-2 8v9h14v-9H5Zm4.2 1.8h1.9l1.8 2.7v-2.7h1.9v5.4h-1.9l-1.8-2.7v2.7H9.2v-5.4Z"/></symbol>
+  <symbol id="i-talk" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3.5c-5 0-9 3.2-9 7.1 0 2.5 1.7 4.7 4.2 6l-.9 3.4c-.1.4.3.7.6.4l4-2.7c.4 0 .7.1 1.1.1 5 0 9-3.2 9-7.2s-4-7.1-9-7.1Z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a7.5 7.5 0 0 0-7.5 7.5c0 5.2 6.4 11.700000000000001 6.700000000000001 12a1.1 1.1 0 0 0 1.6 0c.3-.3 6.7-6.800000000000001 6.7-12A7.5 7.5 0 0 0 12 2Zm0 10.300000000000001a2.8 2.8 0 1 1 0-5.6 2.8 2.8 0 0 1 0 5.6Z"/></symbol>
+  <symbol id="i-blog" viewBox="0 0 24 24"><path fill="currentColor" d="M5 4h2.600000000000001v6.1c.7-.7 1.6-1.1 2.7-1.1 2.4 0 4.2 1.9 4.2 4.5S12.7 18 10.3 18c-1.2 0-2.1-.4-2.8-1.200000000000001V17.8H5V4Zm4.8 11.6c1.2 0 2.1-.9 2.1-2.1s-.9-2.1-2.1-2.1-2.1.9-2.1 2.1.9 2.1 2.1 2.1ZM17.2 4h1.8v16h-1.8V4Z"/></symbol>
+  <symbol id="i-tel" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></symbol>
+</svg>
+
+<header id="hd">
+  <div class="h-top px">
+    <a class="logo" href="#top"><i>바른<br>몸</i><span>바른몸한의원<small>이천 · Barunmom Korean Medicine Clinic</small></span></a>
+    <div class="h-btns">
+      <a class="pill" href="https://blog.naver.com/barunmom_icheon" target="_blank" rel="noopener">블로그</a>
+      <a class="pill" href="#info">오시는 길</a>
+      <a class="pill keep" href="tel:0316337553"><svg><use href="#i-tel"/></svg>031-633-7553</a>
+    </div>
+  </div>
+  <nav class="px">
+    <a href="#top">홈</a>
+    <a href="#care">진료 안내</a>
+    <a href="#story">건강 이야기</a>
+    <a href="#doctor">의료진 소개</a>
+    <a href="#first">처음 오시는 분</a>
+    <a href="#info">진료 시간·오시는 길</a>
+    <a href="https://hani.care/6Os92" target="_blank" rel="noopener">진료 예약</a>
+    <a href="#fee">비급여 진료 비용</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- 첫 화면: hero.mp4(영상) 또는 hero.jpg(사진)를 같은 폴더에 넣고 아래 주석을 풀면 배경으로 들어갑니다 -->
+  <div class="hero">
+    <div class="hero-ph"><div><b>첫 화면 사진·영상 자리</b>원내 사진이나 소개 영상을 화면 가득 넣습니다</div></div>
+    <!-- <video src="hero.mp4" autoplay muted loop playsinline poster="hero.jpg"></video> -->
+    <!-- <img class="bg" src="hero.jpg" alt="이천 바른몸한의원 원내"> -->
+    <div class="hero-copy">
+      <h1>아픈 몸을 바로 세워,<br>일상으로 돌려보내 드립니다</h1>
+      <p>이천 바른몸한의원입니다</p>
+    </div>
+    <div class="quick">
+      <a href="https://hani.care/6Os92" target="_blank" rel="noopener"><svg style="color:#03c75a"><use href="#i-cal"/></svg>네이버 예약</a>
+      <a href="https://hani.care/6OuKk" target="_blank" rel="noopener"><svg style="color:#3a1d1d"><use href="#i-talk"/></svg>카카오톡 상담</a>
+      <a class="main" href="tel:0316337553">전화 상담</a>
+    </div>
+  </div>
+
+  <!-- 진료 안내 -->
+  <section id="care">
+    <div class="s-head px"><h2>바른몸 진료 안내</h2><a href="#info">진료 시간 보기</a></div>
+    <div class="rail-wrap">
+      <button class="arrow prev" aria-label="이전">‹</button>
+      <div class="rail">
+        <div class="card">
+          <div class="cover"><span class="tag">통증</span><em>이천 바른몸한의원 진료 안내</em><strong>허리·목·어깨 통증</strong><span>어디가 왜 아픈지 먼저 살펴봅니다</span></div>
+          <h3>허리, 골반, 목, 어깨가 아프고 저릴 때</h3>
+          <p>침 · 약침 · 부항 · 추나 · 한약</p>
+        </div>
+        <div class="card">
+          <div class="cover alt"><span class="tag">교통사고</span><em>이천 바른몸한의원 진료 안내</em><strong>교통사고 치료</strong><span>자동차보험으로 진료받으실 수 있습니다</span></div>
+          <h3>사고 뒤 며칠 지나 더 아파질 때</h3>
+          <p>자동차보험 진료</p>
+        </div>
+        <div class="card">
+          <div class="cover"><span class="tag">관절</span><em>이천 바른몸한의원 진료 안내</em><strong>발목·손목·무릎</strong><span>필요한 경우 초음파 검사로 확인합니다</span></div>
+          <h3>삐끗한 뒤 붓고 아플 때</h3>
+          <p>초음파 검사 · 침 · 약침</p>
+        </div>
+        <div class="card">
+          <div class="cover alt"><span class="tag">다이어트</span><em>이천 바른몸한의원 진료 안내</em><strong>린다이어트</strong><span>검사 후 개인에게 맞춰 처방합니다</span></div>
+          <h3>몸 상태에 맞춘 한약과 식단 관리</h3>
+          <p>체성분 검사 · 혈액 검사 · 개인별 한약</p>
+        </div>
+        <div class="card">
+          <div class="cover"><span class="tag">성장</span><em>이천 바른몸한의원 진료 안내</em><strong>성장 클리닉</strong><span>지금 얼마나 자라고 있는지 살펴봅니다</span></div>
+          <h3>아이의 성장 상태가 궁금할 때</h3>
+          <p>성장 검사 · 상담</p>
+        </div>
+        <div class="card">
+          <div class="cover alt"><span class="tag">한약</span><em>이천 바른몸한의원 진료 안내</em><strong>보약·한약</strong><span>진료 후 몸 상태에 맞춰 처방합니다</span></div>
+          <h3>기력이 떨어지고 쉽게 지칠 때</h3>
+          <p>경옥고 · 공진단 · 녹용 한약</p>
+        </div>
+      </div>
+      <button class="arrow next" aria-label="다음">›</button>
+    </div>
+  </section>
+
+  <!-- 건강 이야기 -->
+  <section id="story">
+    <div class="s-head px"><h2>바른몸 건강 이야기</h2><a href="https://blog.naver.com/barunmom_icheon" target="_blank" rel="noopener">더 보기</a></div>
+    <div class="rail-wrap">
+      <button class="arrow prev" aria-label="이전">‹</button>
+      <div class="rail">
+        <a class="card" href="https://blog.naver.com/barunmom_icheon" target="_blank" rel="noopener">
+          <div class="cover"><span class="tag">허리 통증</span><em>이천 바른몸한의원 건강 이야기</em><strong>허리디스크,<br>수술하지 않고 좋아질 수 있을까요?</strong></div>
+          <h3>허리디스크, 수술하지 않고 좋아질 수 있을까요?</h3><p>원장 장은창</p>
+        </a>
+        <a class="card" href="https://blog.naver.com/barunmom_icheon" target="_blank" rel="noopener">
+          <div class="cover alt"><span class="tag">교통사고</span><em>이천 바른몸한의원 건강 이야기</em><strong>교통사고 후<br>며칠 뒤에 더 아파지는 이유</strong></div>
+          <h3>교통사고 후 며칠 뒤에 더 아파지는 이유</h3><p>원장 장은창</p>
+        </a>
+        <a class="card" href="https://blog.naver.com/barunmom_icheon" target="_blank" rel="noopener">
+          <div class="cover"><span class="tag">발목</span><em>이천 바른몸한의원 건강 이야기</em><strong>발목을 삐었을 때,<br>어떻게 해야 할까요?</strong></div>
+          <h3>발목을 삐었을 때, 어떻게 해야 할까요?</h3><p>원장 장은창</p>
+        </a>
+        <a class="card" href="https://blog.naver.com/barunmom_icheon" target="_blank" rel="noopener">
+          <div class="cover alt"><span class="tag">한약</span><em>이천 바른몸한의원 건강 이야기</em><strong>쌍화탕은<br>감기약일까요?</strong></div>
+          <h3>쌍화탕은 감기약일까요? 지친 몸을 돕는 쌍화탕 이야기</h3><p>원장 장은창</p>
+        </a>
+      </div>
+      <button class="arrow next" aria-label="다음">›</button>
+    </div>
+  </section>
+
+  <!-- 의료진 -->
+  <section id="doctor" class="px">
+    <div class="s-head"><h2>의료진 소개</h2></div>
+    <div class="doc">
+      <div class="ph">원장님 사진 자리<br>(흰 가운, 밝은 배경 세로 사진)</div>
+      <div class="tx">
+        <h3>장은창</h3>
+        <p class="role">원장</p>
+        <p class="say">느낌이 아니라 검사와 기록을 바탕으로, 언제까지 어떻게 치료할지 알기 쉽게 설명해 드립니다.</p>
+        <h4>주요 경력</h4>
+        <ul>
+          <li>현) 이천 바른몸한의원 원장</li>
+          <li class="todo">[학력, 경력, 학회 활동을 넣어 주세요]</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 저녁 진료 -->
+  <section class="px">
+    <div class="s-head"><h2>퇴근하고 오셔도 괜찮습니다.</h2></div>
+    <div class="night"><div><b>이천 바른몸한의원은 평일 저녁 8시까지 진료합니다.</b><span>접수는 저녁 7시 30분까지 · 토요일과 공휴일은 오후 3시까지</span></div></div>
+  </section>
+
+  <!-- 처음 오시는 분 -->
+  <section id="first" class="px">
+    <div class="s-head"><h2>처음 오시면 이렇게 진행됩니다</h2></div>
+    <ul class="steps">
+      <li><b>STEP 1</b><strong>접수</strong><span>처음 오시는 분은 접수증을 작성하십니다.</span></li>
+      <li><b>STEP 2</b><strong>진료와 검사</strong><span>원장이 직접 살펴보고, 필요한 경우 초음파 검사 등을 합니다.</span></li>
+      <li><b>STEP 3</b><strong>치료</strong><span>찜질과 전기 치료, 침과 약침, 부항 순서로 진행하고 필요한 경우 추나 치료를 합니다.</span></li>
+      <li><b>STEP 4</b><strong>안내와 예약</strong><span>주의하실 점과 다음에 오실 날을 안내해 드립니다.</span></li>
+    </ul>
+    <p class="small">치료 내용과 순서는 환자분의 상태와 원내 상황에 따라 달라질 수 있습니다.</p>
+  </section>
+
+  <!-- 병원 정보 -->
+  <section id="info" class="px">
+    <div class="s-head"><h2>이천 바른몸한의원</h2></div>
+    <iframe class="map" title="이천 바른몸한의원 지도" loading="lazy" src="https://www.google.com/maps?q=%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%9D%B4%EC%B2%9C%EC%8B%9C%20%EC%9D%B4%EC%84%AD%EB%8C%80%EC%B2%9C%EB%A1%9C%201234&z=17&output=embed"></iframe>
+    <dl class="rows">
+      <div class="row"><dt>주소</dt><dd>경기도 이천시 이섭대천로 1234, 1층</dd></div>
+      <div class="row"><dt>상담문의</dt><dd><a href="tel:0316337553">031-633-7553</a></dd></div>
+      <div class="row"><dt>주차</dt><dd>삼원주차장, 창전동임시공영주차장<small>치료 시간에 맞춰 주차 시간을 넣어 드립니다.</small></dd></div>
+      <div class="row"><dt>예약</dt><dd>네이버 예약, 전화, 카카오톡<small>예약 없이 오셔도 진료받으실 수 있습니다. 예약하고 오시면 치료 계획을 미리 준비해 둡니다.</small></dd></div>
+      <div class="row"><dt>진료 시간</dt>
+        <dd class="week">
+          <b>월요일</b><span>09:30 ~ 20:00<small>13:00 ~ 14:00 점심시간</small></span>
+          <b>화요일</b><span>09:30 ~ 20:00<small>13:00 ~ 14:00 점심시간</small></span>
+          <b>수요일</b><span>09:30 ~ 20:00<small>13:00 ~ 14:00 점심시간</small></span>
+          <b>목요일</b><span>09:30 ~ 20:00<small>13:00 ~ 14:00 점심시간</small></span>
+          <b>금요일</b><span>09:30 ~ 20:00<small>13:00 ~ 14:00 점심시간</small></span>
+          <b>토요일</b><span>09:30 ~ 15:00<small>점심시간 없이 진료</small></span>
+          <b>공휴일</b><span>09:30 ~ 15:00<small>점심시간 없이 진료 · 신정, 설·추석 연휴는 휴진</small></span>
+          <b>일요일</b><span class="off">휴진</span>
+        </dd>
+      </div>
+    </dl>
+    <div class="tri">
+      <a href="https://hani.care/6Os92" target="_blank" rel="noopener"><svg style="color:#03c75a"><use href="#i-cal"/></svg>네이버 예약</a>
+      <a href="https://hani.care/6OuKk" target="_blank" rel="noopener"><svg style="color:#f5c800"><use href="#i-talk"/></svg>카카오톡 상담</a>
+      <a href="tel:0316337553"><svg><use href="#i-tel"/></svg>전화 상담</a>
+    </div>
+  </section>
+
+  <!-- 비급여 -->
+  <section id="fee" class="px">
+    <div class="s-head"><h2>비급여 진료 비용</h2></div>
+    <div class="todo-box">원장님 확인 필요 · 원내에 게시한 비급여 진료비용 표를 주시면 이 자리에 넣겠습니다. 공개 전에 채워야 하는 자리입니다.</div>
+  </section>
+
+</main>
+
+<footer class="px">
+  <a class="logo" href="#top"><i>바른<br>몸</i><span>바른몸한의원<small>이천 · Barunmom Korean Medicine Clinic</small></span></a>
+  <dl class="f-rows">
+    <dt>상호명</dt><dd>이천 바른몸한의원</dd>
+    <dt>대표</dt><dd>장은창</dd>
+    <dt>주소</dt><dd>경기도 이천시 이섭대천로 1234, 1층</dd>
+    <dt>전화번호</dt><dd>031-633-7553</dd>
+    <dt>사업자등록번호</dt><dd>[확인 필요]</dd>
+    <dt>안내사항</dt><dd>한약은 한의사의 진단에 따라 처방되는 의약품입니다.<br>치료 효과는 개인의 상태와 진료 결과에 따라 달라질 수 있습니다.</dd>
+  </dl>
+  <div class="f-bot"><span>Copyright 2026. 이천 바른몸한의원. All rights reserved.</span><a href="#fee">비급여 진료 비용</a><a href="https://blog.naver.com/barunmom_icheon" target="_blank" rel="noopener">블로그</a></div>
+</footer>
+
+<!-- 오른쪽 바로가기 (컴퓨터 화면) -->
+<aside class="side">
+  <a href="https://hani.care/6Os92" target="_blank" rel="noopener"><svg><use href="#i-cal"/></svg>네이버 예약</a>
+  <a href="https://hani.care/6OuKk" target="_blank" rel="noopener"><svg><use href="#i-talk"/></svg>카톡 상담</a>
+  <a href="https://map.naver.com/p/search/%EC%9D%B4%EC%B2%9C%20%EB%B0%94%EB%A5%B8%EB%AA%B8%ED%95%9C%EC%9D%98%EC%9B%90" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg>네이버 지도</a>
+  <a href="https://blog.naver.com/barunmom_icheon" target="_blank" rel="noopener"><svg><use href="#i-blog"/></svg>블로그</a>
+  <a href="tel:0316337553"><svg><use href="#i-tel"/></svg>전화 상담</a>
+</aside>
+
+<!-- 하단 바로가기 (휴대폰 화면) -->
+<div class="dock">
+  <a href="tel:0316337553"><svg><use href="#i-tel"/></svg>전화</a>
+  <a href="https://hani.care/6Os92" target="_blank" rel="noopener"><svg><use href="#i-cal"/></svg>네이버 예약</a>
+  <a href="https://hani.care/6OuKk" target="_blank" rel="noopener"><svg><use href="#i-talk"/></svg>카톡 상담</a>
+</div>
+
+<script>
+  // 스크롤하면 상단 메뉴를 흰 배경으로 바꿉니다
+  var hd = document.getElementById('hd'), hero = document.querySelector('.hero');
+  function onScroll(){ hd.classList.toggle('solid', window.scrollY > hero.offsetHeight - 140); }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+  // 블로그 새 글 목록(posts.json)이 있으면 건강 이야기 카드를 그 글들로 바꿉니다
+  fetch('posts.json', {cache:'no-store'}).then(function(r){ return r.ok ? r.json() : []; }).then(function(posts){
+    if(!Array.isArray(posts) || !posts.length) return;
+    var rail = document.querySelector('#story .rail'); rail.textContent = '';
+    function el(tag, cls, text){ var e = document.createElement(tag); if(cls) e.className = cls; if(text) e.textContent = text; return e; }
+    posts.forEach(function(p, i){
+      if(!/^https:\/\/(m\.)?blog\.naver\.com\//.test(p.link)) return;
+      var a = el('a', 'card'); a.href = p.link; a.target = '_blank'; a.rel = 'noopener';
+      var c = el('div', 'cover' + (i % 2 ? ' alt' : ''));
+      c.appendChild(el('span', 'tag', p.category || '건강 이야기'));
+      c.appendChild(el('em', '', '이천 바른몸한의원 건강 이야기'));
+      c.appendChild(el('strong', '', p.title));
+      a.appendChild(c); a.appendChild(el('h3', '', p.title)); a.appendChild(el('p', '', p.date || ''));
+      rail.appendChild(a);
+    });
+  }).catch(function(){});
+  // 카드 좌우 넘김 버튼
+  document.querySelectorAll('.rail-wrap').forEach(function(w){
+    var rail = w.querySelector('.rail');
+    w.querySelector('.prev').onclick = function(){ rail.scrollBy({left:-rail.clientWidth*0.7, behavior:'smooth'}); };
+    w.querySelector('.next').onclick = function(){ rail.scrollBy({left: rail.clientWidth*0.7, behavior:'smooth'}); };
+  });
+</script>
+</body>
+</html>
